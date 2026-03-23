@@ -13,7 +13,7 @@ import java.time.Instant;
 import java.util.List;
 
 @RestController
-@RequestMapping("/audit")
+@RequestMapping("/api/v1/audit")
 @RequiredArgsConstructor
 public class AuditLogController {
 
@@ -22,7 +22,7 @@ public class AuditLogController {
     /**
      * Admin-only: get audit logs filtered by user, action, resource, date range.
      * Example:
-     * GET /api/audit?userId=9&action=LOGIN_SUCCESS&resource=auth/login&fromDate=2026-03-10T00:00:00Z&toDate=2026-03-10T23:59:59Z
+     * GET /api/v1/audit?userId=9&action=LOGIN_SUCCESS&resource=auth/login&fromDate=2026-03-10T00:00:00Z&toDate=2026-03-10T23:59:59Z
      */
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping

@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin/measurement-points")
+@RequestMapping("/api/v1/admin/measurement-points")
 @RequiredArgsConstructor
 public class MeasurementPointController {
 

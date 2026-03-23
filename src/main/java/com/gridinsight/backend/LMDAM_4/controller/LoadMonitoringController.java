@@ -19,7 +19,7 @@ import java.time.Instant;
 import java.util.EnumSet;
 
 @RestController
-@RequestMapping("/load")
+@RequestMapping("/api/v1/load")
 @RequiredArgsConstructor
 public class LoadMonitoringController {
 

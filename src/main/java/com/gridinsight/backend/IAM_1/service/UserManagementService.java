@@ -8,6 +8,7 @@ import com.gridinsight.backend.IAM_1.entity.User;
 import com.gridinsight.backend.IAM_1.entity.UserStatus;
 import com.gridinsight.backend.IAM_1.repository.RoleRepository;
 import com.gridinsight.backend.IAM_1.repository.UserRepository;
+import com.gridinsight.backend.z_common.NotFoundException;
 import com.gridinsight.backend.z_common.audit.AuditLogService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -76,7 +77,7 @@ public class UserManagementService {
     @Transactional(readOnly = true)
     public UserResponse getUser(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
         return mapToResponse(user);
     }
 
@@ -88,7 +89,7 @@ public class UserManagementService {
     @Transactional
     public UserResponse updateUser(Long id, UpdateUserRequest request) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
 
         Map<String, Object> changedFields = new HashMap<>();
 
@@ -157,7 +158,7 @@ public class UserManagementService {
     @Transactional
     public void deleteUser(Long id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + id));
+                .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
 
         // Audit log before deletion
         Long actorUserId = getCurrentUserId();
